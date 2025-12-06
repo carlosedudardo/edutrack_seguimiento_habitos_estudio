@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>EduTrack - Seguimiento de Estudio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Hoja de estilos externa -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>EduTrack - Seguimiento de hábitos de estudio</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>Registrar sesión de estudio</h2>
+      <form id="sessionForm">
+        <div class="form-grid">
+          <div>
+            <label for="date">Fecha</label>
+            <input type="date" id="date" required />
+          </div>
+
+          <div>
+            <label for="subject">Materia</label>
+            <input type="text" id="subject" placeholder="Ej: Programación, Matemáticas" required />
+          </div>
+
+          <div>
+            <label for="hours">Horas de estudio</label>
+            <input type="number" id="hours" step="0.5" min="0" required />
+          </div>
+
+          <div>
+            <label for="activityType">Tipo de actividad</label>
+            <select id="activityType" required>
+              <option value="">Selecciona una opción</option>
+              <option value="Lectura">Lectura</option>
+              <option value="Ejercicios">Ejercicios</option>
+              <option value="Proyecto">Proyecto</option>
+              <option value="Resumenes">Resúmenes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="focusLevel">Nivel de concentración (1-5)</label>
+            <select id="focusLevel" required>
+              <option value="">Selecciona</option>
+              <option value="1">1 - Muy bajo</option>
+              <option value="2">2 - Bajo</option>
+              <option value="3">3 - Medio</option>
+              <option value="4">4 - Alto</option>
+              <option value="5">5 - Muy alto</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Guardar sesión</button>
+          <button type="button" id="refreshStatsBtn">Actualizar estadísticas</button>
+        </div>
+
+        <div id="formMessage" class="message"></div>
+      </form>
+    </section>
+
+    <section class="stats-box">
+      <h2>Estadísticas de estudio</h2>
+      <div id="statsContainer">
+        <p>Aún no se han cargado estadísticas. Haz clic en <strong>"Actualizar estadísticas"</strong>.</p>
+      </div>
+    </section>
+
+    <section class="sessions-box">
+      <h2>Sesiones recientes</h2>
+      <div class="actions">
+        <button type="button" id="refreshSessionsBtn">Actualizar sesiones</button>
+      </div>
+      <div id="sessionsContainer">
+        <p>Aún no se han cargado sesiones. Haz clic en <strong>"Actualizar sesiones"</strong>.</p>
+      </div>
+    </section>
+  </main>
+  <!-- Lógica en archivo JS externo -->
+  <script src="app.js"></script>
+</body>
+</html>
